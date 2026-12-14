@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projete a fila de chamados em dois cenários de atendimento.">
+  <title>Fila em foco · Simulador de atendimento</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell top"><a href="./" class="wordmark">Fila em foco</a></div>
+    <div class="shell hero">
+      <h1>Como sua fila evolui?</h1>
+      <p>Compare duas equipes e veja quantos chamados ficam pendentes ao fim de cada dia útil.</p>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="layout">
+      <form id="scenario" class="card" aria-labelledby="scenario-title">
+        <h2 id="scenario-title">Cenários de atendimento</h2>
+        <fieldset>
+          <legend>Demanda</legend>
+          <label>Chamados já abertos<input type="number" name="initial" value="68" min="0" max="10000" required></label>
+          <label>Novos chamados por dia<input type="number" name="arrivals" value="30" min="0" max="10000" required></label>
+          <label>Dias úteis simulados<input type="number" name="days" value="7" min="1" max="14" required></label>
+        </fieldset>
+        <fieldset>
+          <legend>Equipe</legend>
+          <label>Pessoas no cenário atual<input type="number" name="agents" value="3" min="0" max="100" required></label>
+          <label>Pessoas no cenário alternativo<input type="number" name="alternative" value="4" min="0" max="100" required></label>
+          <label>Horas úteis por pessoa/dia<input type="number" name="hours" value="5" min="0" max="24" step="0.5" required></label>
+          <label>Minutos por chamado<input type="number" name="minutes" value="25" min="1" max="480" required></label>
+        </fieldset>
+        <div class="controls"><button>Simular</button><button type="reset" class="secondary">Restaurar exemplo</button></div>
+      </form>
+      <section class="card results" aria-labelledby="results-title">
+        <div class="result-header">
+          <div><h2 id="results-title">Projeção de pendências</h2><p id="summary" aria-live="polite"></p></div>
+          <button type="button" class="secondary" id="export">Exportar CSV</button>
+        </div>
+        <div class="scorecards">
+          <article class="current"><h3>Equipe atual</h3><strong id="current-final"></strong><p id="current-capacity"></p></article>
+          <article class="alternative"><h3>Equipe alternativa</h3><strong id="alternative-final"></strong><p id="alternative-capacity"></p></article>
+        </div>
+        <div class="chart">
+          <div class="chart-key" aria-hidden="true"><span>Atual</span><span>Alternativa</span></div>
+          <div id="bars" aria-hidden="true"></div>
+        </div>
+        <details>
+          <summary>Ver valores por dia</summary>
+          <div class="table-wrap">
+            <table>
+              <caption>Chamados ao final de cada dia útil</caption>
+              <thead><tr><th scope="col">Dia</th><th scope="col">Resolvidos (atual)</th><th scope="col">Pendentes (atual)</th><th scope="col">Resolvidos (alternativa)</th><th scope="col">Pendentes (alternativa)</th></tr></thead>
+              <tbody id="daily"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </div>
+    <p class="footnote">O modelo usa demanda e produtividade constantes. As entradas do dia chegam antes dos atendimentos e a capacidade é arredondada para baixo.</p>
+  </main>
+</body>
+</html>
