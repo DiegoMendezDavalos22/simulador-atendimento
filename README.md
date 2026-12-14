@@ -6,6 +6,8 @@ Simulador de capacidade de atendimento em HTML, CSS e JavaScript. Compare a comp
 
 ## Experimente
 
+[Abrir demonstração](https://diegomendezdavalos22.github.io/simulador-atendimento/)
+
 O cenário inicial parte de 68 chamados em aberto e recebe mais 30 a cada dia útil. Com cinco horas diárias por pessoa e 25 minutos por chamado, uma equipe de três pessoas pode resolver 36 chamados ao dia. Uma equipe de quatro pode resolver 48. Após sete dias, os cenários terminam com 26 e 0 pendências, respectivamente.
 
 Altere os parâmetros, clique em **Simular** e abra **Ver valores por dia** para conferir o que o gráfico representa. **Exportar CSV** baixa os totais de cada dia dos dois cenários.
